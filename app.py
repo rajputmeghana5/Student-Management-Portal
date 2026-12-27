@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, request, redirect, url_for, flash
 import sqlite3
 from pathlib import Path
@@ -5,7 +6,7 @@ from pathlib import Path
 app = Flask(__name__)
 app.secret_key = "change-this-secret-key"
 BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "students.db"
+DB_PATH = Path("/tmp/students.db") if os.environ.get("VERCEL") else BASE_DIR / "students.db"
 
 def get_db():
     conn = sqlite3.connect(DB_PATH)
