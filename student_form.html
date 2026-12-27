@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Student | StudentHub{% endblock %}
+{% block content %}
+<div class="form-shell"><a class="back-link" href="{{ url_for('students') }}">← Back to students</a><div class="form-heading"><span class="eyebrow">STUDENT RECORD</span><h1>{{ action }} student</h1><p>Enter the student's information below.</p></div>
+<form class="student-form" method="post">
+  <div class="form-grid">
+    <label>Full name <span>*</span><input name="name" value="{{ student.name or '' }}" placeholder="e.g. Aisha Patil" required maxlength="80"></label>
+    <label>Email address <span>*</span><input type="email" name="email" value="{{ student.email or '' }}" placeholder="name@example.com" required maxlength="120"></label>
+    <label>Course <span>*</span><select name="course" required><option value="">Select course</option>{% for c in ['Computer Science','Information Technology','Mechanical Engineering','Civil Engineering','Electronics','Business Administration','Other'] %}<option value="{{ c }}" {% if student.course == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+    <label>Academic year <span>*</span><select name="year" required><option value="">Select year</option>{% for y in ['First Year','Second Year','Third Year','Final Year','Postgraduate'] %}<option value="{{ y }}" {% if student.year == y %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></label>
+    <label class="full">Phone number <small>(optional)</small><input name="phone" value="{{ student.phone or '' }}" placeholder="e.g. 9876543210" maxlength="20"></label>
+  </div>
+  <div class="form-actions"><a class="btn secondary" href="{{ url_for('students') }}">Cancel</a><button class="btn primary" type="submit">{{ action }} Student →</button></div>
+</form></div>
+{% endblock %}
